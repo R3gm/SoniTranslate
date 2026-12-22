@@ -4,6 +4,8 @@ If you’re looking for a meeting transcription API, consider checking out [Reca
 
 <h1 align="center">🎥 SoniTranslate 🈷️</h1>
 
+<p align="center"><strong>English</strong> · <a href="README.es.md">Español</a></p>
+
 ## 🎬 Video Translation with Synchronized Audio 🌐
 
 SonyTranslate is a powerful and user-friendly web application that allows you to easily translate videos into different languages. This repository hosts the code for the SonyTranslate web UI, which is built with the Gradio library to provide a seamless and interactive user experience.
