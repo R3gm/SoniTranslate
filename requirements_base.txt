@@ -2,7 +2,7 @@ ctranslate2<=4.4.0
 yt-dlp
 gradio==4.19.2
 pydub==0.25.1
-edge_tts==7.2.7
+edge_tts==7.4.2
 git+https://github.com/R3gm/deep-translator.git
 git+https://github.com/R3gm/pyannote-audio.git@3.1.1
 git+https://github.com/R3gm/whisperX.git@cuda_12_x
