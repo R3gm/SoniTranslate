@@ -1,5 +1,5 @@
 from tqdm import tqdm
-from deep_translator import GoogleTranslator
+from .translation.gtranslate import GoogleTranslator
 from itertools import chain
 import copy
 from .language_configuration import fix_code_language, INVERTED_LANGUAGES
