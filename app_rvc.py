@@ -1851,7 +1851,7 @@ def create_gui(theme, logs_in_gui=False):
                             WHISPER_MODEL_SIZE = gr.Dropdown(
                                 ASR_MODEL_OPTIONS + find_whisper_models(),
                                 value=whisper_model_default,
-                                label="Whisper ASR model",
+                                label="ASR model",
                                 info=lg_conf["asr_model_info"],
                                 allow_custom_value=True,
                             )
