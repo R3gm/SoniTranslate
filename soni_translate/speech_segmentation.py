@@ -12,6 +12,7 @@ from IPython.utils import capture # noqa
 from .language_configuration import EXTRA_ALIGN, INVERTED_LANGUAGES
 from .logging_setup import logger
 from .postprocessor import sanitize_file_name
+from .sensevoice import SENSEVOICE_MODEL, transcribe_sensevoice
 from .utils import remove_directory_contents, run_command
 
 ASR_MODEL_OPTIONS = [
@@ -32,6 +33,7 @@ ASR_MODEL_OPTIONS = [
     "distil-small.en",
     "distil-medium.en",
     "OpenAI_API_Whisper",
+    SENSEVOICE_MODEL,
 ]
 
 COMPUTE_TYPE_GPU = [
@@ -154,11 +156,11 @@ def transcribe_speech(
     segment_duration_limit=15,
 ):
     """
-    Transcribe speech using a whisper model.
+    Transcribe speech with the selected ASR model.
 
     Parameters:
     - audio_wav (str): Path to the audio file in WAV format.
-    - asr_model (str): The whisper model to be loaded.
+    - asr_model (str): The ASR model to be loaded.
     - compute_type (str): Type of compute to be used (e.g., 'int8', 'float16').
     - batch_size (int): Batch size for transcription.
     - SOURCE_LANGUAGE (str): Source language for transcription.
@@ -168,6 +170,13 @@ def transcribe_speech(
         - audio: Loaded audio file.
         - result: Transcription result as a dictionary.
     """
+
+    if asr_model == SENSEVOICE_MODEL:
+        audio = whisperx.load_audio(audio_wav)
+        result = transcribe_sensevoice(
+            audio, SOURCE_LANGUAGE, literalize_numbers, segment_duration_limit
+        )
+        return audio, result
 
     if asr_model == "OpenAI_API_Whisper":
         if literalize_numbers:

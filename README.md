@@ -243,6 +243,25 @@ python app_rvc.py
 ```
 When the `local URL` `http://127.0.0.1:7860` is displayed in the terminal, simply open this URL in your web browser to access the SoniTranslate interface.
 
+### Optional local transcription with SenseVoice
+
+To try [SenseVoiceSmall](https://github.com/QwenAudio/SenseVoice), use a separate Python environment. FunASR and the fairseq package used for voice conversion require different Hydra versions. On Linux, run these commands from the SoniTranslate folder with `sonitr` active.
+
+```bash
+python -m venv "$HOME/sonitr-funasr"
+"$HOME/sonitr-funasr/bin/python" -m pip install torch torchaudio funasr
+export SONITR_FUNASR_PYTHON="$HOME/sonitr-funasr/bin/python"
+python app_rvc.py --cpu_mode
+```
+
+Keep the `export` line when starting from a new terminal. If you already have a separate FunASR environment, point the variable at its Python executable and skip installation.
+
+In **Advanced Settings → ASR model**, select **FunASR SenseVoiceSmall**. The first transcription downloads SenseVoiceSmall and FSMN-VAD from ModelScope. Recognition runs locally. Translation and voice synthesis still use your selected providers.
+
+- Use automatic detection for Mandarin, Cantonese, English, Japanese or Korean. Cantonese uses Chinese for downstream processing. The Chinese language selections use the same recognition model without script conversion.
+- **Segment Duration Limit** controls voice activity detection. **Literalize Numbers** turns off inverse text normalization. **Compute type** and **Batch size** apply to Whisper.
+- The segments keep pauses before the usual alignment step. Word timing still depends on WhisperX alignment.
+
 ### Stop and close SoniTranslate.
 
 In most environments, you can stop the execution by pressing Ctrl+C in the terminal where you launched the script `app_rvc.py`. This will interrupt the program and stop the Gradio app.
@@ -309,7 +328,7 @@ Feel free to customize these arguments according to your preferences and require
    - Added option Overlap Reduction
    - OpenAI API Key Integration for Transcription, translation, and TTS
    - More output types: subtitles by speaker, separate audio sound, and video only with subtitles
-   - Access to a better-performing version of Whisper for transcribing speech on the [Hugging Face Whisper page](https://huggingface.co/models?pipeline_tag=automatic-speech-recognition&sort=trending&search=whisper). Copy the repository ID and paste it into the 'Whisper ASR model' section in 'Advanced Settings'; e.g., `kotoba-tech/kotoba-whisper-v1.1` for Japanese transcription [available here](https://huggingface.co/kotoba-tech/kotoba-whisper-v1.1)
+   - Access to a better-performing version of Whisper for transcribing speech on the [Hugging Face Whisper page](https://huggingface.co/models?pipeline_tag=automatic-speech-recognition&sort=trending&search=whisper). Copy the repository ID and paste it into the 'ASR model' section in 'Advanced Settings'; e.g., `kotoba-tech/kotoba-whisper-v1.1` for Japanese transcription [available here](https://huggingface.co/kotoba-tech/kotoba-whisper-v1.1)
    - Support for ASS subtitles and batch processing with subtitles
    - Vocal enhancement before transcription
    - Added CPU mode with `app_rvc.py --cpu_mode`
